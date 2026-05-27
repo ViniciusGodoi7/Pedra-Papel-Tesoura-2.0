@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    background:
+    radial-gradient(circle at top,#3b0764,#0f172a);
+    overflow-x:hidden;
+}
+
+.introducao{
+    margin-top:40px;
+    border-radius:20px;
+    margin-left:auto;
+    margin-right:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    max-width:1000px;
+    width:100%;
+
+    border:2px solid #9333ea;
+
+    height:200px;
+
+    background:
+    linear-gradient(135deg,#1e1b4b,#312e81);
+
+    box-shadow:0px 0px 30px #7e22ce;
+}
+
+.introducao img{
+    padding:20px;
+    width:30%;
+    min-width:150px;
+}
+
+.placar{
+    background:#111827;
+    width:200px;
+    height:150px;
+    margin-right:20px;
+    border-radius:15px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    border:2px solid #a855f7;
+}
+
+.score{
+    color:#c084fc;
+    font-size:22px;
+}
+
+.pontuacao{
+    font-size:55px;
+    font-weight:bold;
+    color:white;
+}
+
+.jogo{
+    margin-left:auto;
+    margin-right:auto;
+
+    position:relative;
+
+    justify-content:center;
+    display:flex;
+
+    margin-top:150px;
+
+    width:100%;
+    max-width:700px;
+    height: 450px; /* Definido altura fixa para o container não colapsar com elementos absolutos */
+}
+
+.hexagono{
+    width:70%;
+    opacity:0.15;
+    align-self: center;
+}
+
+.opcao{
+    padding:15px;
+    background:#111827;
+
+    border-radius:50%;
+
+    border:8px solid;
+
+    width:200px; /* Reduzido levemente para encaixar melhor sem sobrepor no layout */
+    height:200px;
+
+    animation:opacidade 1s linear;
+
+    transition:0.4s;
+}
+
+.opcao:hover{
+    transform:scale(1.08);
+    cursor:pointer;
+}
+
+.opcao img{
+    width:100px;
+    transition:0.5s;
+}
+
+.opcao:hover img{
+    transform:rotateY(360deg);
+}
+
+.papel{
+    border-color:#e5e7eb;
+    box-shadow:0px 0px 30px #ffffff;
+}
+
+.tesoura{
+    border-color:#9333ea;
+    box-shadow:0px 0px 30px #9333ea;
+}
+
+.pedra{
+    border-color:#6b7280;
+    box-shadow:0px 0px 30px #9ca3af;
+}
+
+.dragao{
+    border-color:#dc2626;
+    box-shadow:0px 0px 40px #ef4444;
+}
+
+.viken{
+    border-color:#f59e0b;
+    box-shadow:0px 0px 40px #fbbf24;
+}
+
+/* ==========================================================================
+   POSICIONAMENTO DOS CÍRCULOS (ALINHADOS COM O ARQUIVO DE REFERÊNCIA)
+   ========================================================================== */
+
+/* Papel no Topo Esquerdo */
+.conteiner-papel{
+    position:absolute;
+    top: -40px;
+    left: 40px;
+}
+
+/* Tesoura no Topo Direito */
+.conteiner-tesoura{
+    position:absolute;
+    top: -40px;
+    right: 40px;
+}
+
+/* Dragão na Base Esquerda */
+.conteiner-dragao{
+    position:absolute;
+    bottom: -40px;
+    left: -10px;
+}
+
+/* Viken na Base Direita */
+.conteiner-viken{
+    position:absolute;
+    bottom: -40px;
+    right: -10px;
+}
+
+/* Pedra Centralizada na Parte Inferior */
+.conteiner-pedra{
+    position:absolute;
+    bottom: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ========================================================================== */
+
+.regras{
+    width: 600px;
+    background: #0b0f19;
+
+    position: absolute;
+
+    left: calc(50% - 300px);
+    top: 150px;
+
+    border-radius: 20px;
+
+    display: none;
+    flex-direction: column;
+
+    padding: 15px;
+
+    box-shadow: 0 0 0 3000px rgba(0,0,0,0.85);
+
+    border: 2px solid #9333ea;
+    z-index: 10;
+}
+
+.fechar-regras-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 11;
+}
+
+.fechar-regras-btn:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+.fechar-regras-btn img {
+    width: 16px;
+    height: 16px;
+}
+
+.imagem-regras {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+.regras-button{
+    position:fixed;
+
+    bottom:2%;
+    left:50%;
+
+    transform:translate(-50%);
+
+    height:55px;
+    width:180px;
+
+    border-radius:12px;
+
+    background:#7e22ce;
+
+    border:none;
+
+    font-size:16px;
+    color:white;
+
+    transition:0.4s;
+}
+
+.regras-button:hover{
+    background:#a855f7;
+}
+
+.gameplay{
+    display:none;
+
+    width:100%;
+    max-width:800px;
+
+    justify-content:space-evenly;
+
+    margin-left:auto;
+    margin-right:auto;
+
+    margin-top:50px;
+}
+
+.display{
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    width:50%;
+}
+
+.display h2{
+    margin-bottom:40px;
+    color:white;
+}
+
+.result{
+    font-size:45px;
+    color:white;
+    text-align:center;
+    font-weight:bold;
+
+    margin-bottom:20px;
+}
+
+.playAgain{
+    width:250px;
+    height:55px;
+
+    border-radius:12px;
+
+    border:none;
+
+    background:#9333ea;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+}
+
+.fim{
+    margin:20px;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+@keyframes opacidade{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes luzDeFundo{
+
+    0%{
+        box-shadow:0px 0px 0px 0px;
+    }
+
+    50%{
+        box-shadow:0px 0px 120px 10px #c084fc;
+    }
+
+    100%{
+        box-shadow:0px 0px 0px 0px;
+    }
+}

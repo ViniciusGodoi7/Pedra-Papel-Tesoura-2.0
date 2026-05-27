@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Pedra Papel Tesoura Fantasy</title>
+</head>
+
+<body>
+
+    <header class="introducao">
+
+        <img src="./images/logo.png" alt="logo">
+
+        <div class="placar">
+            <h2 class="score">Pontos</h2>
+            <p class="pontuacao">0</p>
+        </div>
+
+    </header>
+
+    <main class="jogo">
+
+        <img class="hexagono" src="./images/hexagono.png" alt="">
+
+        <div class="conteiner conteiner-papel" onclick="jogar(papel)">
+            <button value="papel" class="papel opcao">
+                <img src="./images/papel.png" alt="">
+            </button>
+        </div>
+
+        <div class="conteiner conteiner-tesoura" onclick="jogar(tesoura)">
+            <button value="tesoura" class="tesoura opcao">
+                <img src="./images/tesoura.png" alt="">
+            </button>
+        </div>
+
+        <div class="conteiner conteiner-pedra" onclick="jogar(pedra)">
+            <button value="pedra" class="pedra opcao">
+                <img src="./images/pedra.png" alt="">
+            </button>
+        </div>
+
+        <div class="conteiner conteiner-dragao" onclick="jogar(dragao)">
+            <button value="dragao" class="dragao opcao">
+                <img src="./images/dragao.png" alt="">
+            </button>
+        </div>
+
+        <div class="conteiner conteiner-viken" onclick="jogar(viken)">
+            <button value="viken" class="viken opcao">
+                <img src="./images/viken.png" alt="">
+            </button>
+        </div>
+
+    </main>
+
+    <div id="regra" class="regras">
+
+        <button class="fechar-regras-btn" onclick="fecharegras()">
+            <img src="./images/icon-close.svg" alt="Fechar">
+        </button>
+
+        <img class="imagem-regras" src="./images/regras.png" alt="Regras da Batalha">
+
+    </div>
+
+    <div class="gameplay">
+
+        <div class="player display">
+            <h2 class="persona">Você escolheu</h2>
+            <p class="test"></p>
+        </div>
+
+        <div class="fim">
+            <p class="result"></p>
+
+            <button class="playAgain" onclick="reset()">
+                Jogar Novamente
+            </button>
+        </div>
+
+        <div class="house display">
+            <h2 class="persona">O computador escolheu</h2>
+            <p class="test1"></p>
+        </div>
+
+    </div>
+
+    <button class="regras-button" onclick="mostraregras()">
+        Regras
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
